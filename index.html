@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentines Day Baby :3</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#ff4e7a,#ff99aa,#ff3355);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+}
+
+/* Title */
+.title{
+    font-family:'Great Vibes', cursive;
+    font-size:64px;
+    margin-top:30px;
+    text-shadow:0 0 15px white,0 0 35px #ff99aa;
+}
+
+/* centered message box (NO SCROLL) */
+.messageBox{
+    margin-top:40px;
+    width:420px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    font-size:20px;
+    line-height:1.5;
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    color:#ffffff88;
+    animation: floatUp linear infinite;
+}
+@keyframes floatUp{
+    from{ transform:translateY(100vh); }
+    to{ transform:translateY(-10vh); }
+}
+
+/* BIG popup */
+.bigPopup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    color:#ff3366;
+    padding:40px;
+    border-radius:20px;
+    display:none;
+    text-align:center;
+}
+
+/* flying card */
+.card{
+    position:fixed;
+    bottom:-400px;
+    left:50%;
+    transform:translateX(-50%);
+    width:280px;
+    height:180px;
+    background:white;
+    color:#ff3366;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    transition:1s;
+    font-size:26px;
+}
+.card.show{ bottom:120px; }
+
+/* final letter popup */
+.letter{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:500px;
+    background:white;
+    color:#444;
+    padding:30px;
+    border-radius:20px;
+    display:none;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">Happpyyy Valentine’s Day Babyyy</div>
+
+<div class="messageBox">
+HAPPYY VALENTINES DAYY BABYYY!! I feel so blessed to be able to spend another valentines with you. The fact that its just one day after our anniversary makes it even more special. I hope you enjoy this day just as much as I will because being able to spend each day with you makes life more special, and it makes the day actually worth it. I remember last valentines oh my lord. I still have the gc's and im keeping them forevers lolz. I'll never forget those paragraphs. I'll never forget the memories we spent on the phone together. The nights where I just didn't wanna hang up. When I told you to pick the most mixed up and weirdest flavors of that drink. Or when you went out when it was snowing and you wrote my name in the snow. I miss those moments so much and I really hope we get to call soon. I miss laughing over the most stupidest things on the phone and ur yap sessions were literally the best. Thank you so much for supporting me in what I do. You always remind me that I never have to face anything alone. That I never have to go through something without any sort of help. Thank you for making me feel at home with you. Thank you for being the best girlfriend ever. Wife* lol. Im not sure where the future will take us, but I hope it's a beautiful house, 2 cats, the biggest speakers, the prettiest cars, and the special kind of love that's stronger than anything. I love you so much baby. I really hope you enjoy this, I know its not much, but I tried. Happy valentines day!! MWAAAAAAHHHH!!
+</div>
+
+<div class="bigPopup" id="popup1">
+<div style="font-size:90px;">Lolz hi</div>
+<div style="margin-top:10px;">Open your secret letter lolzz</div>
+<button onclick="openCard()" style="margin-top:20px;padding:10px 20px;">Open</button>
+</div>
+
+<div class="card" id="card" onclick="openLetter()">
+<div style="font-size:40px;">❤️</div>
+Click Me
+</div>
+
+<div class="letter" id="letter">
+<h2>A Letter To You :3</h2>
+<p>Hi :3 I just know I had to tell you to click 19 times bc u would not click 19 times randomly. Butttttttt in this "Secret" letter I wanna tell youuuuuu that ummmmmmm UR BLACK kidding. lol. I know ur gonna slap me for this but I just wanted to say sorry in this mini letter. I'm sorry that we dont get to call as often, we dont play roblox as often, and im sorry if I ever made you overthink. I never like saying no to you and the fact that Im always on the game with reiad when we could be playing roblox annoys me. The reason why I never really leave Reiad is cause thats my cousin but also I just hate leaving first yk that. But I promise you im gonna make up for it. I dont have school for winter break so im gonna try to wake up early every day so we can call. We can also try and play roblox too :3 BUT WE ARE NOT STAYING LATE BC U HAVE SKOOL. Anyhoo lolz I hope you liked this, I love you so much baby. Once again im sorry and happy valentines day baby :3 (P.S. your still black)</p>
+</div>
+
+<script>
+
+/* floating hearts */
+for(let i=0;i<40;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(20+Math.random()*40)+"px";
+    h.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(h);
+}
+
+/* click counter */
+let clicks=0;
+document.addEventListener("click",function(){
+    clicks++;
+    if(clicks===19){
+        document.getElementById("popup1").style.display="block";
+    }
+});
+
+function openCard(){
+    document.getElementById("popup1").style.display="none";
+    document.getElementById("card").classList.add("show");
+}
+
+function openLetter(){
+    document.getElementById("card").style.display="none";
+    document.getElementById("letter").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
+
